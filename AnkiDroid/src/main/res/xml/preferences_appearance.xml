@@ -29,7 +29,7 @@
         android:key="@string/pref_appearance_screen_key">
     <PreferenceCategory android:title="@string/pref_cat_themes" >
         <ListPreference
-            android:defaultValue="@string/theme_follow_system_value"
+            android:defaultValue="@string/theme_night_scheme_value"
             android:entries="@array/app_theme_labels"
             android:entryValues="@array/app_theme_values"
             android:key="@string/app_theme_key"
