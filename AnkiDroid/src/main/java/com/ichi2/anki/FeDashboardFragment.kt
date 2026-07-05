@@ -268,6 +268,22 @@ class FeDashboardFragment : Fragment(R.layout.fragment_fe_dashboard) {
         return if (terms.isEmpty()) "tag:fe::*" else "($terms)"
     }
 
+    /**
+     * Replace every raw fe:: topic key (e.g. "digital_systems") embedded in an engine reason
+     * string with its human display name (e.g. "Digital Systems"). Keys contain underscores, so
+     * we match on word boundaries to avoid touching partial words. Longest keys are replaced first
+     * so a key that is a substring of another (e.g. "computer_systems" vs a longer key) can't be
+     * clobbered. Purely a label swap — no behaviour change.
+     */
+    private fun prettifyTopicKeys(text: String): String {
+        if (text.isEmpty()) return text
+        var result = text
+        for (topic in FE_TOPICS.sortedByDescending { it.key.length }) {
+            result = result.replace(Regex("\\b${Regex.escape(topic.key)}\\b"), topic.name)
+        }
+        return result
+    }
+
     /** A rendered score (memory / performance / readiness) for the dashboard. */
     private data class ScorePanel(
         val label: String,
