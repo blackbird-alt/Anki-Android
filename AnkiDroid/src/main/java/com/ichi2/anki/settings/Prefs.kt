@@ -361,9 +361,12 @@ open class PrefsRepository(
 
     //region Appearance
 
-    var appTheme: AppTheme by enumPref(R.string.app_theme_key, AppTheme.FOLLOW_SYSTEM)
+    // Speedrun FE fork: default to the navy NIGHT scheme so the app matches the
+    // desktop's navy theme out of the box, instead of following the system
+    // (which would show the stock light theme on a light-mode phone).
+    var appTheme: AppTheme by enumPref(R.string.app_theme_key, AppTheme.NIGHT)
     var dayTheme: DayTheme by enumPref(R.string.day_theme_key, DayTheme.LIGHT)
-    var nightTheme: NightTheme by enumPref(R.string.night_theme_key, NightTheme.BLACK)
+    var nightTheme: NightTheme by enumPref(R.string.night_theme_key, NightTheme.DARK)
 
     //endregion
 

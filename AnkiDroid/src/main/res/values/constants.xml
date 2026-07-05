@@ -16,6 +16,37 @@
 -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,DuplicateCrowdInStrings">
 
+    <!-- Speedrun FE fork: label for the on-screen scientific calculator opened during review -->
+    <string name="fe_calculator">Calculator</string>
+
+    <!-- Speedrun FE fork: label for the in-app FE Reference Handbook viewer opened during review -->
+    <string name="fe_handbook">Handbook</string>
+
+    <!-- Speedrun FE fork: AI features (grounded card generation + per-problem AI helper) -->
+    <string name="fe_ai_category">FE AI (OpenAI)</string>
+    <string name="fe_ai_key_title">OpenAI API key</string>
+    <string name="fe_ai_key_summary">Paste your OpenAI API key to enable in-app AI card generation and the per-problem AI helper. Leave blank to clear it and disable the AI features.</string>
+    <string name="fe_ai_key_dialog_title">OpenAI API key</string>
+    <string name="fe_ai_helper">AI helper</string>
+    <string name="fe_ai_generate">Generate cards (AI)</string>
+    <string name="fe_ai_unavailable">AI is unavailable right now</string>
+    <string name="fe_ai_set_key_hint">Set your OpenAI API key in Settings → Advanced to enable AI features</string>
+    <string name="fe_ai_generated_label">AI-generated · verify before trusting</string>
+    <string name="fe_ai_solve">Solve this problem</string>
+    <string name="fe_ai_ask">Ask</string>
+    <string name="fe_ai_ask_hint">Ask about this card…</string>
+    <string name="fe_ai_helper_intro">Tap “Solve this problem” for a worked solution, or type a question about this card and tap “Ask”. Answers are grounded on the current card.</string>
+    <string name="fe_ai_no_card">No card is being shown right now.</string>
+    <string name="fe_ai_thinking">Thinking…</string>
+    <string name="fe_ai_no_source_cards">No cards tagged fe::%1$s were found to ground generation. Study or import some first.</string>
+    <string name="fe_ai_none_generated">The AI didn\'t return any usable cards. Try again or a different area.</string>
+    <string name="fe_ai_generating">Generating cards…</string>
+    <string name="fe_ai_added_cards">Added %1$d card(s) to your collection.</string>
+    <string name="fe_ai_generate_title">Generate cards with AI</string>
+    <string name="fe_ai_count_label">How many cards?</string>
+    <string name="fe_ai_add_selected">Add selected</string>
+    <string name="fe_ai_worked_solution">Worked solution: %1$s</string>
+
     <!--
         WARNING: These values here match static values defined in Deck.java DO
         NOT edit them, unless you change their corresponding values

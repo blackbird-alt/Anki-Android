@@ -109,4 +109,15 @@
         android:key="@string/tts_key"
         android:summary="@string/tts_summ"
         android:title="@string/tts" />
+    <!-- Speedrun FE fork: key-gate for the in-app AI features. Blank = AI hidden/disabled. -->
+    <PreferenceCategory android:title="@string/fe_ai_category">
+        <EditTextPreference
+            android:key="feOpenAiKey"
+            android:title="@string/fe_ai_key_title"
+            android:summary="@string/fe_ai_key_summary"
+            android:dialogTitle="@string/fe_ai_key_dialog_title"
+            android:inputType="textNoSuggestions"
+            android:selectAllOnFocus="true"
+            android:singleLine="true" />
+    </PreferenceCategory>
 </PreferenceScreen>

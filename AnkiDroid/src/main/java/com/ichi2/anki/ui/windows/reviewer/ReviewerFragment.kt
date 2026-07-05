@@ -38,6 +38,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import anki.scheduler.CardAnswer.Rating
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.DispatchKeyEventListener
+import com.ichi2.anki.FeAi
+import com.ichi2.anki.FeAiHelperDialog
+import com.ichi2.anki.FeCalculatorDialog
+import com.ichi2.anki.FeHandbookOpener
 import com.ichi2.anki.Flag
 import com.ichi2.anki.R
 import com.ichi2.anki.android.AnkiShakeDetector
@@ -51,6 +55,7 @@ import com.ichi2.anki.dialogs.showDeckOptionsSelectionDialog
 import com.ichi2.anki.dialogs.tags.TagsDialog
 import com.ichi2.anki.dialogs.tags.TagsDialogFactory
 import com.ichi2.anki.dialogs.tags.TagsDialogListener
+import com.ichi2.anki.launchCatchingTask
 import com.ichi2.anki.model.CardStateFilter
 import com.ichi2.anki.preferences.reviewer.ViewerAction
 import com.ichi2.anki.previewer.CardViewerActivity
@@ -121,6 +126,9 @@ class ReviewerFragment :
 
     private lateinit var tagsDialogFactory: TagsDialogFactory
 
+    // Speedrun FE fork: opens the FE Reference Handbook (importing via SAF on first use)
+    private lateinit var feHandbookOpener: FeHandbookOpener
+
     override fun onLoadInitialHtml(): String =
         stdHtml(
             context = requireContext(),
@@ -146,6 +154,7 @@ class ReviewerFragment :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         tagsDialogFactory = TagsDialogFactory(this).attachToActivity<TagsDialogFactory>(requireActivity())
+        feHandbookOpener = FeHandbookOpener { childFragmentManager }
     }
 
     override fun onViewCreated(
@@ -328,6 +337,21 @@ class ReviewerFragment :
     override fun onMenuItemClick(item: MenuItem): Boolean {
         Timber.v("ReviewerFragment::onMenuItemClick %s", item)
         if (item.hasSubMenu()) return false
+        if (item.itemId == R.id.action_fe_calculator) {
+            Timber.i("ReviewerFragment:: FE calculator button pressed")
+            showDialogFragment(FeCalculatorDialog())
+            return true
+        }
+        if (item.itemId == R.id.action_fe_handbook) {
+            Timber.i("ReviewerFragment:: FE handbook button pressed")
+            feHandbookOpener.open()
+            return true
+        }
+        if (item.itemId == R.id.action_fe_ai_helper) {
+            Timber.i("ReviewerFragment:: FE AI helper button pressed")
+            openFeAiHelper()
+            return true
+        }
         val action = ViewerAction.fromId(item.itemId)
         viewModel.executeAction(action)
         return true
@@ -401,6 +425,24 @@ class ReviewerFragment :
         binding.reviewerMenuView.apply {
             setup(lifecycle, viewModel)
             setOnMenuItemClickListener(this@ReviewerFragment)
+            // Speedrun FE fork: only offer the per-problem AI helper when an OpenAI key is set
+            // AND the answer is currently shown, so it never appears on the question side.
+            // Hidden (never crashing) when the AI is unavailable, mirroring the desktop key-gate.
+            // The visibility is refreshed whenever the answer-shown state changes below.
+            val aiAvailable = FeAi.isAvailable(requireContext())
+            findItem(R.id.action_fe_ai_helper)?.isVisible = false
+            viewModel.showingAnswer.collectLatestIn(lifecycleScope) { isAnswerShown ->
+                findItem(R.id.action_fe_ai_helper)?.isVisible = aiAvailable && isAnswerShown
+            }
+        }
+    }
+
+    // Speedrun FE fork: open the per-problem AI helper for the current card, grounded on its
+    // question/answer. Any AI failure is handled inside the dialog, so this can never crash.
+    private fun openFeAiHelper() {
+        launchCatchingTask {
+            val (front, back) = viewModel.getCurrentCardQA()
+            showDialogFragment(FeAiHelperDialog.newInstance(front, back))
         }
     }
 

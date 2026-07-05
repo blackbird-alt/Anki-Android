@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="DuplicateCrowdInStrings">
-    <color name="theme_black_primary">#000000</color>
-    <color name="theme_black_primary_dark">#000000</color>
-    <color name="theme_black_primary_light">#151515</color>
+    <color name="theme_black_primary">#060b16</color>
+    <color name="theme_black_primary_dark">#05080f</color>
+    <color name="theme_black_primary_light">#0e1830</color>
     <color name="theme_black_primary_text">#fff</color> <!-- Alternative: #808080 -->
-    <color name="theme_black_row_current">#1a1a1a</color>
+    <color name="theme_black_row_current">#141f36</color>
 
     <style name="Base.Theme.Dark.Black" parent="Theme_Dark">
         <!-- Android colors -->
-        <item name="colorPrimary">@color/material_blue_400</item>
-        <item name="colorPrimaryDark">@color/black</item>
-        <item name="colorAccent">@color/material_blue_500</item>
-        <item name="colorSecondaryContainer">#252525</item>
-        <item name="colorSurfaceContainerHigh">#151515</item>
+        <item name="colorPrimary">#E0A45C</item>
+        <item name="colorPrimaryDark">#05080f</item>
+        <item name="colorAccent">#E0A45C</item>
+        <item name="colorSecondaryContainer">#141f36</item>
+        <item name="colorSurfaceContainerHigh">#141f36</item>
         <item name="android:textColor">@color/text_color_dark</item>
         <item name="android:textColorSecondary">@color/text_color_secondary_dark</item>
         <item name="android:colorBackground">@color/theme_black_primary</item>
@@ -42,7 +42,7 @@
         <item name="learnCountColor">@color/material_red_400</item>
         <item name="reviewCountColor">@color/material_green_400</item>
         <item name="buryCountColor">@color/disabled_gray_dark</item>
-        <item name="zeroCountColor">#202020</item>
+        <item name="zeroCountColor">#26344f</item>
         <!-- Study Screen colors -->
         <item name="showAnswerButtonBackground">#0c1215</item>
         <item name="showAnswerColor">@color/theme_black_primary</item>
@@ -54,7 +54,7 @@
         <item name="goodButtonTextColor">@color/material_green_400</item>
         <item name="easyButtonTextColor">@color/material_blue_700</item>
 
-        <item name="alternativeBackgroundColor">#0C0C0C</item>
+        <item name="alternativeBackgroundColor">#08101d</item>
         <item name="againTextColor">@color/material_red_200</item>
         <item name="hardTextColor">@color/material_orange_200</item>
         <item name="goodTextColor">@color/material_light_green_200</item>
@@ -81,32 +81,32 @@
         <!-- Note editor colors -->
         <item name="duplicateColor">#855</item>
         <!-- Note editor colors -->
-        <item name="editTextBackgroundColor">#EE5C5C5C</item>
+        <item name="editTextBackgroundColor">#EE0B1220</item>
         <item name="editTextHighlightColor">@color/material_light_blue_900</item>
-        <item name="toolbarBackgroundColor">#616161</item>
+        <item name="toolbarBackgroundColor">#141f36</item>
         <item name="toolbarIconColor">@color/white</item>
-        <item name="buttonShadowColor">#726B6B</item>
-        <item name="buttonRippleColor">#BABABA</item>
-        <item name="buttonForegroundColor">#363636</item>
+        <item name="buttonShadowColor">#05080f</item>
+        <item name="buttonRippleColor">#26344f</item>
+        <item name="buttonForegroundColor">#93a2bd</item>
         <!-- FAB -->
-        <item name="fab_normal">#ff303030</item>
-        <item name="fab_pressed">#c8303030</item> <!-- 55 less opacity than fab_normal -->
+        <item name="fab_normal">#ff141f36</item>
+        <item name="fab_pressed">#c8141f36</item> <!-- 55 less opacity than fab_normal -->
         <!-- Images -->
         <item name="navDrawerImage">@drawable/nav_drawer_logo_black_theme</item>
         <!-- Dialog styles -->
         <item name="android:listPreferredItemHeight">56dip</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.AnkiDroid.AlertDialog.Black</item>
         <!--Custom Tabs colors-->
-        <item name="customTabNavBarColor">#000000</item>
+        <item name="customTabNavBarColor">#060b16</item>
         <item name="popupBackgroundColor">@color/popup_background_theme_black</item>
-        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:statusBarColor">#05080f</item>
 
-        <item name="editTextDisabled">@color/material_grey_700</item>
-        <item name="android:navigationBarColor">@color/black</item>
+        <item name="editTextDisabled">#5a6b88</item>
+        <item name="android:navigationBarColor">#05080f</item>
 
         <!-- Snackbar -->
         <item name="snackbarTextViewStyle">@style/SnackbarTextStyleBlack</item>
-        <item name="snackbarBackgroundTintColor">#ff303030</item>
+        <item name="snackbarBackgroundTintColor">#ff141f36</item>
         <item name="snackbarButtonTextColor">@color/material_light_blue_300</item>
 
         <!-- Introduction -->
@@ -120,7 +120,7 @@
         <item name="progressDialogButtonTextColor">@color/material_light_blue_400</item>
 
 
-        <item name="incrementerButtonBackground">@color/material_blue_grey_900</item>
+        <item name="incrementerButtonBackground">#141f36</item>
     </style>
 
     <style name="SnackbarTextStyleBlack" parent="@style/Widget.MaterialComponents.Snackbar.TextView">

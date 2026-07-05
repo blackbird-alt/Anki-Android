@@ -206,6 +206,21 @@
         android:icon="@drawable/ic_tune_white"
         tools:title="Deck options" />
     <item
+        android:id="@id/action_fe_calculator"
+        android:icon="@drawable/ic_calculator_white"
+        android:title="@string/fe_calculator"
+        ankidroid:showAsAction="never" />
+    <item
+        android:id="@id/action_fe_handbook"
+        android:icon="@drawable/ic_handbook_white"
+        android:title="@string/fe_handbook"
+        ankidroid:showAsAction="never" />
+    <item
+        android:id="@id/action_fe_ai_helper"
+        android:icon="@drawable/ic_lightbulb_stars"
+        android:title="@string/fe_ai_helper"
+        ankidroid:showAsAction="never" />
+    <item
         android:id="@+id/action_toggle_auto_advance"
         android:icon="@drawable/ic_fast_forward"
         android:title="@string/toggle_auto_advance" />

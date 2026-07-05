@@ -1305,6 +1305,11 @@ open class DeckPicker :
                 showImportDialog()
                 return true
             }
+            R.id.action_fe_dashboard -> {
+                Timber.i("DeckPicker:: FE dashboard button pressed")
+                startActivity(FeDashboardFragment.getIntent(this))
+                return true
+            }
             R.id.action_check_database -> {
                 Timber.i("DeckPicker:: Check database button pressed")
                 showDatabaseErrorDialog(DatabaseErrorDialogType.DIALOG_CONFIRM_DATABASE_CHECK)

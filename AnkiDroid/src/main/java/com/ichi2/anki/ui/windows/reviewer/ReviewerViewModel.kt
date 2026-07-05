@@ -15,6 +15,7 @@ import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.Flag
 import com.ichi2.anki.Reviewer
 import com.ichi2.anki.asyncIO
+import com.ichi2.anki.backend.stripHTMLAndSpecialFields
 import com.ichi2.anki.cardviewer.SingleCardSide
 import com.ichi2.anki.common.annotations.NeedsTest
 import com.ichi2.anki.common.destinations.BrowserDestination
@@ -193,6 +194,20 @@ class ReviewerViewModel(
     }
 
     suspend fun getCardId() = currentCard.await().id
+
+    /**
+     * Speedrun FE fork: the current card's question/answer as plain text (HTML
+     * stripped), for grounding the per-problem AI helper.
+     */
+    suspend fun getCurrentCardQA(): Pair<String, String> {
+        val card = currentCard.await()
+        return withCol {
+            Pair(
+                stripHTMLAndSpecialFields(card.question(this@withCol, true)).trim(),
+                stripHTMLAndSpecialFields(card.answer(this@withCol)).trim(),
+            )
+        }
+    }
 
     /**
      * Sends an [eval] request to load the card answer, and updates components
@@ -755,6 +770,12 @@ class ReviewerViewModel(
                     ViewerAction.BROWSE -> emitBrowseDestination()
                     ViewerAction.PLAY_MEDIA -> replayMedia()
                     ViewerAction.FLAG_MENU -> {}
+                    // Handled directly by ReviewerFragment (shows FeCalculatorDialog)
+                    ViewerAction.CALCULATOR -> {}
+                    // Handled directly by ReviewerFragment (shows FeHandbookDialog / SAF import)
+                    ViewerAction.HANDBOOK -> {}
+                    // Handled directly by ReviewerFragment (shows FeAiHelperDialog)
+                    ViewerAction.AI_HELPER -> {}
                 }
             }
         }

@@ -308,6 +308,24 @@ class IntentHandler : AbstractIntentHandler() {
         reloadIntent.action = Intent.ACTION_MAIN
         reloadIntent.addCategory(Intent.CATEGORY_LAUNCHER)
         reloadIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        // Speedrun FE fork: the FE dashboard is the app's home screen. Build a fresh task
+        // with DeckPicker at the base and the FE dashboard on top via TaskStackBuilder --
+        // this reliably starts both activities, whereas a bare startActivity(NEW_TASK|
+        // CLEAR_TASK) from this translucent router can silently no-op under load. The
+        // dashboard drops its Up affordance and Back exits the app (see FeDashboardFragment),
+        // so DeckPicker underneath is never shown; it only guarantees a robust launch and
+        // keeps the deck list reachable. Gated on first-run being complete so the intro /
+        // permission flow on a clean install (handled by DeckPicker) is left untouched.
+        if (hasShownAppIntro()) {
+            Timber.i("Opening FE dashboard as home screen")
+            TaskStackBuilder
+                .create(this)
+                .addNextIntent(reloadIntent)
+                .addNextIntent(FeDashboardFragment.getIntent(this))
+                .startActivities()
+            finish()
+            return
+        }
         startActivityIfNeeded(reloadIntent, 0)
         finish()
     }

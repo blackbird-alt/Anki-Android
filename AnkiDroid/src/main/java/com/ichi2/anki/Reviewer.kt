@@ -52,6 +52,7 @@ import com.ichi2.anki.CollectionManager.TR
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.Whiteboard.Companion.createInstance
 import com.ichi2.anki.Whiteboard.OnPaintColorChangeListener
+import com.ichi2.anki.backend.stripHTMLAndSpecialFields
 import com.ichi2.anki.cardviewer.Gesture
 import com.ichi2.anki.cardviewer.ViewerCommand
 import com.ichi2.anki.common.annotations.NeedsTest
@@ -214,6 +215,9 @@ open class Reviewer :
             ActivityResultContracts.StartActivityForResult(),
             FlashCardViewerResultCallback(),
         )
+
+    // Speedrun FE fork: opens the FE Reference Handbook (importing via SAF on first use)
+    private val feHandbookOpener = FeHandbookOpener { supportFragmentManager }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         if (showedActivityFailedScreen(savedInstanceState)) {
@@ -536,6 +540,18 @@ open class Reviewer :
                 Timber.i("Card Viewer:: Previous Card Info")
                 openPreviousCardInfo()
             }
+            R.id.action_fe_calculator -> {
+                Timber.i("Reviewer:: FE calculator button pressed")
+                FeCalculatorDialog().show(supportFragmentManager, FeCalculatorDialog.TAG)
+            }
+            R.id.action_fe_handbook -> {
+                Timber.i("Reviewer:: FE handbook button pressed")
+                feHandbookOpener.open()
+            }
+            R.id.action_fe_ai_helper -> {
+                Timber.i("Reviewer:: FE AI helper button pressed")
+                openFeAiHelper()
+            }
             R.id.user_action_1 -> userAction(1)
             R.id.user_action_2 -> userAction(2)
             R.id.user_action_3 -> userAction(3)
@@ -550,6 +566,20 @@ open class Reviewer :
             }
         }
         return true
+    }
+
+    // Speedrun FE fork: open the per-problem AI helper for the current card. Grounded on the
+    // current card's question/answer (HTML stripped). The menu item is only visible when a key
+    // is set, and any AI failure is handled inside the dialog, so this can never crash the reviewer.
+    private fun openFeAiHelper() {
+        val card = currentCard
+        if (card == null) {
+            showSnackbar(getString(R.string.fe_ai_no_card), Snackbar.LENGTH_SHORT)
+            return
+        }
+        val front = stripHTMLAndSpecialFields(card.question(getColUnsafe, true)).trim()
+        val back = stripHTMLAndSpecialFields(card.answer(getColUnsafe)).trim()
+        FeAiHelperDialog.newInstance(front, back).show(supportFragmentManager, FeAiHelperDialog.TAG)
     }
 
     public override fun toggleWhiteboard() {
@@ -1030,6 +1060,13 @@ open class Reviewer :
             voicePlaybackIcon.setTitle(R.string.menu_enable_voice_playback)
         }
 
+        // Speedrun FE fork: only offer the per-problem AI helper when an OpenAI key is set
+        // AND the answer is currently shown (so it never appears on the question side).
+        // Hidden (never crashing) when the AI is unavailable, mirroring the desktop key-gate.
+        // invalidateOptionsMenu() is called from displayCardQuestion()/displayCardAnswer() so
+        // this item appears when the answer is revealed and disappears on the next question.
+        menu.findItem(R.id.action_fe_ai_helper)?.isVisible = FeAi.isAvailable(this) && isDisplayingAnswer
+
         increaseHorizontalPaddingOfOverflowMenuIcons(menu)
         tintOverflowMenuIcons(menu, skipIf = { isFlagItem(it) })
 
@@ -1287,6 +1324,8 @@ open class Reviewer :
         answerTimer.setupForCard(getColUnsafe, currentCard!!)
         delayedHide(100)
         super.displayCardQuestion()
+        // Speedrun FE fork: hide the AI helper on the question side (see onCreateOptionsMenu).
+        invalidateOptionsMenu()
     }
 
     @VisibleForTesting
@@ -1304,6 +1343,8 @@ open class Reviewer :
             answerTimer.pause()
         }
         super.displayCardAnswer()
+        // Speedrun FE fork: reveal the AI helper once the answer is shown (see onCreateOptionsMenu).
+        invalidateOptionsMenu()
     }
 
     private fun runStateMutationHook() {

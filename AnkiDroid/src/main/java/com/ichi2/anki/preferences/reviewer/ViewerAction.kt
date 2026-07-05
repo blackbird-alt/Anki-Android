@@ -50,6 +50,16 @@ enum class ViewerAction(
     DELETE(R.id.action_delete, R.drawable.ic_delete_white, MENU_ONLY),
     TOGGLE_WHITEBOARD(R.id.action_toggle_whiteboard, R.drawable.ic_enable_whiteboard, MENU_ONLY),
 
+    // Speedrun FE fork: on-screen scientific calculator, opened as a dialog by the reviewer
+    CALCULATOR(R.id.action_fe_calculator, R.drawable.ic_calculator_white, MENU_ONLY),
+
+    // Speedrun FE fork: in-app FE Reference Handbook (PDF.js) viewer, opened as a dialog by the reviewer
+    HANDBOOK(R.id.action_fe_handbook, R.drawable.ic_handbook_white, MENU_ONLY),
+
+    // Speedrun FE fork: per-problem AI helper (Solve/Ask), opened as a bottom sheet by the reviewer.
+    // Key-gated: the menu item is hidden when no OpenAI key is set (see FeAi.isAvailable).
+    AI_HELPER(R.id.action_fe_ai_helper, R.drawable.ic_lightbulb_stars, MENU_ONLY),
+
     // Disabled
     BROWSE(R.id.action_browse, R.drawable.ic_flashcard_black, DISABLED),
     STATISTICS(R.id.action_statistics, R.drawable.ic_bar_chart_black, DISABLED),
@@ -213,6 +223,9 @@ enum class ViewerAction(
             EXIT,
             RESCHEDULE_NOTE,
             TOGGLE_WHITEBOARD,
+            CALCULATOR,
+            HANDBOOK,
+            AI_HELPER,
             PAGE_UP,
             PAGE_DOWN,
             USER_ACTION_1,
@@ -259,6 +272,9 @@ enum class ViewerAction(
                 SUSPEND_MENU -> TR.studyingSuspend()
                 DELETE -> TR.sentenceCase.deleteNote
                 TOGGLE_WHITEBOARD -> getString(R.string.gesture_toggle_whiteboard)
+                CALCULATOR -> getString(R.string.fe_calculator)
+                HANDBOOK -> getString(R.string.fe_handbook)
+                AI_HELPER -> getString(R.string.fe_ai_helper)
                 DECK_OPTIONS -> TR.sentenceCase.deckOptions
                 CARD_INFO -> TR.sentenceCase.cardInfo
                 ADD_NOTE -> getString(R.string.menu_add_note)
